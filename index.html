@@ -631,18 +631,15 @@ function enter(withTour){myName=($('nick').value.trim()||('관람객'+Math.floor
 
 // ============ 배경 음악: 가벽·벽면 구역에 들어가면 그 사람의 곡이 들림 ============
 // 구역 순서 = GALLERY_DATA 순서: 0 북(양예성) · 1 동(홍민규) · 2 남(송민규) · 3 서(김도균). null = 아직 곡 없음
-const MOON={f:'bgm-1.mp3',t:'베토벤 · 월광 소나타 1악장',c:'Music by saturn-3-music from Pixabay'};
-const SATIE={f:'bgm-2.mp3',t:'사티 · 그노시엔 1번',c:'Music by Gregor Quendel from Pixabay'};
-const DEBUSSY={f:'bgm-3.mp3',t:'드뷔시 · 아라베스크 1번',c:'Music by Gregor Quendel from Pixabay'};
-const CLAIR={f:'bgm-4.mp3',t:'드뷔시 · 달빛(클레르 드 륀)',c:'Music by 23843807 from Pixabay'};
-const ZONE_TRACKS=[SATIE,MOON,CLAIR,DEBUSSY];   // 양예성(북) 그노시엔 · 홍민규(동) 월광 · 송민규(남)·김도균(서) 아라베스크/달빛 랜덤
+const KMU={f:'bgm-kmu.mp3',t:'계명대학교 교가 (잔잔한 오케스트라 편곡)',c:'박태준 작곡 · 신태식 작사 · 8조 편곡'};
+const ZONE_TRACKS=[KMU];   // 전시장 어디서나 교가 한 곡
 const ZAX=[[0,-1],[1,0],[0,1],[-1,0]];            // 각 구역이 있는 방향(벽 쪽)
 const mEls=[];let musicStarted=false,music=null,musicOn=true,mCtx=null,mGain=null,musicVol=50,mShown='';
 try{const v=parseInt(localStorage.getItem('gal_vol'));if(v>=0&&v<=100)musicVol=v;if(localStorage.getItem('gal_musicoff')==='1')musicOn=false;}catch(_){}
 const mTarget=()=>musicOn?musicVol/100*.6:0;
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
 // 구역 = 가벽 앞 5m 지점부터 외벽까지, 벽 양끝(대각선 경계)까지 전부. 대각선 경계에서 서서히 작아져 구역끼리 겹치지 않음
-function zoneWeights(){return ZAX.map(([ux,uz])=>{const a=cam.x*ux+cam.z*uz,b=Math.abs(-cam.x*uz+cam.z*ux);return sm((a-4.3)/2)*sm((a-b)/1.5);});}
+function zoneWeights(){return [1];}
 function startMusic(){
   try{
     const AC=window.AudioContext||window.webkitAudioContext;let lp=null;
@@ -677,7 +674,7 @@ function musicTick(dt){
   if(key!==mShown){mShown=key;musicUI();}
 }
 function musicUI(){const nw=$('musicNow');
-  if(nw)nw.textContent=mShown?'♪ '+mShown:'구역에 가까이 가면 그 사람의 곡이 들려요';
+  if(nw)nw.textContent=mShown?'♪ '+mShown:'계명대학교 교가';
   const cr=$('musicCredit');if(cr){const z=ZONE_TRACKS.find(z=>z&&z.t===mShown);cr.textContent=z?z.c:'';}
   const b=$('musicBtn');if(b)b.textContent=musicOn&&musicVol>0?'♪ 음악':'♪ 음악 꺼짐';
   const t=$('musicToggle');if(t)t.textContent=musicOn?'끄기':'켜기';
